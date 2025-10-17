@@ -1,0 +1,302 @@
+/* DashboardScreen Styles */
+
+.container {
+  flex: 1;
+  background-color: #f9fafb;
+}
+
+.scrollView {
+  flex: 1;
+  padding: 16px;
+}
+
+.loadingContainer {
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+}
+
+.loadingText {
+  font-size: 18px;
+  color: #6b7280;
+}
+
+.header {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-horizontal: 8px;
+}
+
+.greeting {
+  font-size: 18px;
+  color: #6b7280;
+}
+
+.userName {
+  font-size: 24px;
+  font-weight: bold;
+  color: #111827;
+}
+
+.headerActions {
+  flex-direction: row;
+}
+
+.notificationButton {
+  padding: 8px;
+}
+
+.statsGrid {
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.statCard {
+  flex: 1;
+  min-width: 45%;
+  margin-bottom: 16px;
+  border-left-color: #6366f1;
+  border-left-width: 4px;
+}
+
+.statContent {
+  flex-direction: row;
+  align-items: center;
+}
+
+.statIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #f3f4f6;
+  justify-content: center;
+  align-items: center;
+  margin-right: 16px;
+}
+
+.statInfo {
+  flex: 1;
+}
+
+.statValue {
+  font-size: 20px;
+  font-weight: bold;
+  color: #111827;
+}
+
+.statTitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.sectionCard {
+  margin-bottom: 24px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  shadow-color: #000;
+  shadow-offset: 0px 2px;
+  shadow-opacity: 0.1;
+  shadow-radius: 4px;
+  elevation: 2;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+.prStats {
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.prStatItem {
+  align-items: center;
+}
+
+.prStatValue {
+  font-size: 24px;
+  font-weight: bold;
+  color: #6366f1;
+}
+
+.prStatLabel {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.quickActionsGrid {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.quickAction {
+  flex: 1;
+  min-width: 45%;
+  align-items: center;
+  padding: 16px;
+  background-color: #f3f4f6;
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.quickAction:hover {
+  background-color: #e5e7eb;
+}
+
+.quickActionIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+  shadow-color: #000;
+  shadow-offset: 0px 1px;
+  shadow-opacity: 0.05;
+  shadow-radius: 2px;
+  elevation: 1;
+}
+
+.quickActionText {
+  font-size: 14px;
+  color: #111827;
+  text-align: center;
+}
+
+.activityItem {
+  flex-direction: row;
+  align-items: center;
+  padding-vertical: 8px;
+  border-bottom-width: 1px;
+  border-bottom-color: #f3f4f6;
+}
+
+.activityIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #f3f4f6;
+  justify-content: center;
+  align-items: center;
+  margin-right: 16px;
+}
+
+.activityContent {
+  flex: 1;
+}
+
+.activityDescription {
+  font-size: 14px;
+  color: #111827;
+}
+
+.activityTime {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.noActivities {
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .scrollView {
+    padding: 12px;
+  }
+  
+  .statsGrid {
+    gap: 12px;
+  }
+  
+  .statCard {
+    min-width: 100%;
+  }
+  
+  .quickActionsGrid {
+    gap: 12px;
+  }
+  
+  .quickAction {
+    min-width: 100%;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .container {
+    background-color: #1f2937;
+  }
+  
+  .userName {
+    color: #ffffff;
+  }
+  
+  .greeting {
+    color: #9ca3af;
+  }
+  
+  .sectionCard {
+    background-color: #374151;
+  }
+  
+  .sectionTitle {
+    color: #ffffff;
+  }
+  
+  .statValue {
+    color: #ffffff;
+  }
+  
+  .statTitle {
+    color: #9ca3af;
+  }
+  
+  .prStatLabel {
+    color: #9ca3af;
+  }
+  
+  .activityDescription {
+    color: #ffffff;
+  }
+  
+  .activityTime {
+    color: #9ca3af;
+  }
+  
+  .quickAction {
+    background-color: #374151;
+  }
+  
+  .quickActionText {
+    color: #ffffff;
+  }
+  
+  .quickActionIcon {
+    background-color: #4b5563;
+  }
+  
+  .statIcon {
+    background-color: #374151;
+  }
+  
+  .activityIcon {
+    background-color: #374151;
+  }
+}

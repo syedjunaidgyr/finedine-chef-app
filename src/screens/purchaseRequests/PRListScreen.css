@@ -1,0 +1,291 @@
+/* PRListScreen Styles */
+
+.container {
+  flex: 1;
+  background-color: #f9fafb;
+}
+
+.header {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: #ffffff;
+  border-bottom-width: 1px;
+  border-bottom-color: #e5e7eb;
+}
+
+.headerLeft {
+  flex: 1;
+}
+
+.headerTitle {
+  font-size: 20px;
+  font-weight: bold;
+  color: #111827;
+}
+
+.headerSubtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.filtersContainer {
+  flex-direction: row;
+  padding: 16px;
+  gap: 8px;
+}
+
+.filterButton {
+  padding-horizontal: 16px;
+  padding-vertical: 8px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  border-width: 1px;
+  border-color: #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.filterButton:hover {
+  background-color: #f3f4f6;
+}
+
+.activeFilterButton {
+  background-color: #6366f1;
+  border-color: #6366f1;
+}
+
+.filterText {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.activeFilterText {
+  color: #ffffff;
+}
+
+.aiSection {
+  padding-horizontal: 16px;
+  padding-bottom: 16px;
+}
+
+.listContainer {
+  padding: 16px;
+  padding-top: 0;
+}
+
+.prCard {
+  margin-bottom: 16px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  shadow-color: #000;
+  shadow-offset: 0px 2px;
+  shadow-opacity: 0.1;
+  shadow-radius: 4px;
+  elevation: 2;
+  transition: transform 0.2s ease, shadow-opacity 0.2s ease;
+}
+
+.prCard:hover {
+  transform: translateY(-2px);
+  shadow-opacity: 0.15;
+}
+
+.prHeader {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.prInfo {
+  flex: 1;
+}
+
+.prId {
+  font-size: 18px;
+  font-weight: bold;
+  color: #111827;
+}
+
+.requestor {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.statusBadge {
+  flex-direction: row;
+  align-items: center;
+  padding-horizontal: 8px;
+  padding-vertical: 4px;
+  border-radius: 12px;
+  gap: 4px;
+}
+
+.statusText {
+  font-size: 12px;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.prDetails {
+  margin-bottom: 8px;
+}
+
+.branchName {
+  font-size: 14px;
+  color: #111827;
+  font-weight: 500;
+}
+
+.storeName {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.prFooter {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.itemCount {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.aiBadge {
+  flex-direction: row;
+  align-items: center;
+  padding-horizontal: 8px;
+  padding-vertical: 4px;
+  background-color: rgba(99, 102, 241, 0.1);
+  border-radius: 8px;
+  gap: 4px;
+}
+
+.aiText {
+  font-size: 12px;
+  color: #6366f1;
+  font-weight: 500;
+}
+
+.emptyContainer {
+  align-items: center;
+  padding-vertical: 64px;
+}
+
+.emptyTitle {
+  font-size: 18px;
+  font-weight: bold;
+  color: #111827;
+  margin-top: 16px;
+}
+
+.emptySubtitle {
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 8px;
+  padding-horizontal: 24px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .header {
+    padding: 12px;
+  }
+  
+  .filtersContainer {
+    padding: 12px;
+    gap: 6px;
+  }
+  
+  .filterButton {
+    padding-horizontal: 12px;
+    padding-vertical: 6px;
+  }
+  
+  .aiSection {
+    padding-horizontal: 12px;
+    padding-bottom: 12px;
+  }
+  
+  .listContainer {
+    padding: 12px;
+  }
+  
+  .prCard {
+    padding: 12px;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .container {
+    background-color: #1f2937;
+  }
+  
+  .header {
+    background-color: #374151;
+    border-bottom-color: #4b5563;
+  }
+  
+  .headerTitle {
+    color: #ffffff;
+  }
+  
+  .headerSubtitle {
+    color: #9ca3af;
+  }
+  
+  .filterButton {
+    background-color: #374151;
+    border-color: #4b5563;
+  }
+  
+  .filterButton:hover {
+    background-color: #4b5563;
+  }
+  
+  .filterText {
+    color: #9ca3af;
+  }
+  
+  .prCard {
+    background-color: #374151;
+  }
+  
+  .prId {
+    color: #ffffff;
+  }
+  
+  .requestor {
+    color: #9ca3af;
+  }
+  
+  .branchName {
+    color: #ffffff;
+  }
+  
+  .storeName {
+    color: #9ca3af;
+  }
+  
+  .itemCount {
+    color: #9ca3af;
+  }
+  
+  .emptyTitle {
+    color: #ffffff;
+  }
+  
+  .emptySubtitle {
+    color: #9ca3af;
+  }
+}

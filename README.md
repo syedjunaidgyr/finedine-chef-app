@@ -1,97 +1,215 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Chef Inventory App
 
-# Getting Started
+A modern React Native CLI application for D&D Chefs to manage inventory, purchase requests, purchase orders, transfers, and generate reports with AI assistance.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+### 🔐 Authentication
+- User registration and login
+- Password change functionality
+- Role-based access control
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 📋 Purchase Requests (PR)
+- Create new purchase requests
+- View and filter purchase requests
+- Update existing purchase requests
+- AI-generated purchase requests
+- Approve and manage AI-created PRs
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### 📦 Purchase Orders (PO)
+- View purchase orders
+- Update purchase order status
+- Track GRN (Goods Received Note)
+- Invoice and billing management
 
-```sh
-# Using npm
-npm start
+### 🔄 Inter-Branch Transfers
+- Create new transfers
+- View transfer history
+- Update transfer status
+- Execute transfers
 
-# OR using Yarn
-yarn start
+### 📊 Dashboard & Reports
+- Real-time dashboard with key metrics
+- Inventory valuation reports
+- Cost analysis reports
+- Supplier performance reports
+- Waste analysis reports
+- Inter-branch transfer reports
+- GRN tracking reports
+- Shelf life tracking reports
+- Inventory turnover reports
+
+### 🤖 AI Features
+- AI-powered purchase request generation
+- Demand prediction
+- Stock transfer suggestions
+- Prediction accuracy tracking
+
+## Tech Stack
+
+- **React Native CLI** (0.82.0) - Cross-platform mobile development
+- **TypeScript** - Type safety and better development experience
+- **React Navigation** - Navigation between screens
+- **React Native Paper** - Material Design components
+- **Axios** - HTTP client for API calls
+- **AsyncStorage** - Local data persistence
+- **React Native Vector Icons** - Icon library
+- **React Native Gesture Handler** - Touch gesture handling
+- **React Native Safe Area Context** - Safe area handling
+
+## Project Structure
+
+```
+src/
+├── components/
+│   └── common/          # Reusable UI components
+│       ├── Button.tsx
+│       ├── Input.tsx
+│       └── Card.tsx
+├── constants/
+│   └── index.ts         # App constants and theme
+├── context/
+│   └── AppContext.tsx   # Global state management
+├── navigation/
+│   └── AppNavigator.tsx # Navigation configuration
+├── screens/
+│   ├── auth/            # Authentication screens
+│   ├── dashboard/       # Dashboard screen
+│   ├── purchaseRequests/ # PR management screens
+│   ├── purchaseOrders/  # PO management screens
+│   ├── transfers/       # Transfer management screens
+│   ├── reports/         # Report screens
+│   └── common/          # Common screens (loading, etc.)
+├── services/
+│   └── api.ts           # API service layer
+└── types/
+    └── index.ts         # TypeScript type definitions
 ```
 
-## Step 2: Build and run your app
+## Installation
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+1. **Prerequisites**
+   - Node.js (>=20)
+   - React Native CLI
+   - Android Studio (for Android development)
+   - Xcode (for iOS development, macOS only)
 
-### Android
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-```sh
-# Using npm
-npm run android
+3. **iOS Setup** (macOS only)
+   ```bash
+   cd ios && pod install && cd ..
+   ```
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+4. **Run the App**
+   ```bash
+   # Android
+   npm run android
+   
+   # iOS (macOS only)
 npm run ios
 
-# OR using Yarn
-yarn ios
+   # Start Metro bundler
+   npm start
+   ```
+
+## API Integration
+
+The app integrates with a backend API based on the provided Postman collection. Update the `API_CONFIG.BASE_URL` in `src/constants/index.ts` to point to your API server.
+
+### API Endpoints Used
+
+- **Authentication**: `/login`, `/register`, `/change-password`
+- **Purchase Requests**: `/api/createPurchaseRequest`, `/api/getPurchaseRequests`, etc.
+- **Purchase Orders**: `/api/createPurchaseOrder`, `/api/getPurchaseOrder`, etc.
+- **Stock Management**: `/api/stock/getStock`, `/api/stock/createStock`, etc.
+- **Transfers**: `/api/transfers/initiate`, `/api/transfers`, etc.
+- **AI & Predictions**: `/api/pr/generate-prs`, `/api/pr/predict-demand`, etc.
+- **Reports**: `/api/generateInventoryDashboard`, `/api/generateInventoryReport`, etc.
+
+## Configuration
+
+### Environment Variables
+Update the API base URL in `src/constants/index.ts`:
+```typescript
+export const API_CONFIG = {
+  BASE_URL: 'http://your-api-server.com', // Update this
+  TIMEOUT: 10000,
+  RETRY_ATTEMPTS: 3,
+};
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Theme Customization
+The app uses a comprehensive design system defined in `src/constants/index.ts`. You can customize:
+- Colors
+- Typography
+- Spacing
+- Border radius
+- Shadows
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Features Implementation Status
 
-## Step 3: Modify your app
+### ✅ Completed
+- Project setup and configuration
+- Authentication system
+- Navigation structure
+- API service layer
+- Common UI components
+- Dashboard screen
+- Purchase Request list and creation
+- TypeScript types and interfaces
+- State management with Context API
 
-Now that you have successfully run the app, let's make changes!
+### 🚧 In Progress
+- Purchase Request view, update, and AI generation screens
+- Purchase Order screens
+- Transfer management screens
+- Report screens
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### 📋 Planned
+- Enhanced error handling
+- Offline support
+- Push notifications
+- Advanced filtering and search
+- Data export functionality
+- Performance optimizations
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Development Guidelines
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### Code Style
+- Use TypeScript for all new files
+- Follow React Native best practices
+- Use functional components with hooks
+- Implement proper error handling
+- Add loading states for async operations
 
-## Congratulations! :tada:
+### Component Guidelines
+- Create reusable components in `src/components/common/`
+- Each screen should have its own CSS file
+- Use the design system constants for consistency
+- Implement proper accessibility features
 
-You've successfully run and modified your React Native App. :partying_face:
+### State Management
+- Use Context API for global state
+- Local state for component-specific data
+- AsyncStorage for persistent data
+- Proper loading and error states
 
-### Now what?
+## Contributing
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
-# Troubleshooting
+## License
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+This project is proprietary software for D&D Chefs.
 
-# Learn More
+## Support
 
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+For support and questions, please contact the development team.
