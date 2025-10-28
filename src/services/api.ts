@@ -33,6 +33,13 @@ import {
   StockItem,
   Transfer,
   DashboardData,
+  Branch,
+  Store,
+  Item,
+  Supplier,
+  Manufacturer,
+  WastageRecord,
+  WastageReport,
 } from '../types';
 
 class ApiService {
@@ -209,7 +216,18 @@ class ApiService {
   // Stock Management APIs
   async getStock(filters: FilterOptions): Promise<ApiResponse<StockItem[]>> {
     const response = await this.api.get('/api/stock/getStock', { params: filters });
-    return response.data;
+    
+    // Handle different response structures
+    if (response.data && typeof response.data === 'object') {
+      if (response.data.success !== undefined) {
+        return response.data; // Standard ApiResponse format
+      } else if (Array.isArray(response.data)) {
+        return { success: true, data: response.data, message: 'Stock items loaded successfully' }; // Direct array response
+      } else if (response.data.data && Array.isArray(response.data.data)) {
+        return { success: true, data: response.data.data, message: 'Stock items loaded successfully' }; // Nested data structure
+      }
+    }
+    return { success: false, data: [], message: 'Invalid response format' }; // Fallback
   }
 
   async getStockByItemAndStore(itemId: string, storeId: string, batch?: string): Promise<ApiResponse<StockItem[]>> {
@@ -256,7 +274,18 @@ class ApiService {
 
   async getStocksLegacy(): Promise<ApiResponse<StockItem[]>> {
     const response = await this.api.get('/api/getStocks');
-    return response.data;
+    
+    // Handle different response structures
+    if (response.data && typeof response.data === 'object') {
+      if (response.data.success !== undefined) {
+        return response.data; // Standard ApiResponse format
+      } else if (Array.isArray(response.data)) {
+        return { success: true, data: response.data, message: 'Stock items loaded successfully' }; // Direct array response
+      } else if (response.data.data && Array.isArray(response.data.data)) {
+        return { success: true, data: response.data.data, message: 'Stock items loaded successfully' }; // Nested data structure
+      }
+    }
+    return { success: false, data: [], message: 'Invalid response format' }; // Fallback
   }
 
   async getNearExpiryStocks(): Promise<ApiResponse<StockItem[]>> {
@@ -332,9 +361,211 @@ class ApiService {
     return response.data;
   }
 
-  // Reports APIs
-  
+  // Master Data APIs
+  async getBranches(): Promise<ApiResponse<Branch[]>> {
+    const response = await this.api.get('/api/getBranch');
+    console.log('getBranches API response:', response.data);
+    
+    // Handle different response structures
+    if (response.data && typeof response.data === 'object') {
+      if (response.data.success !== undefined) {
+        return response.data;
+      } else if (Array.isArray(response.data)) {
+        return {
+          success: true,
+          data: response.data,
+          message: 'Branches loaded successfully'
+        };
+      } else if (response.data.data && Array.isArray(response.data.data)) {
+        return {
+          success: true,
+          data: response.data.data,
+          message: 'Branches loaded successfully'
+        };
+      }
+    }
+    
+    return {
+      success: false,
+      data: [],
+      message: 'Invalid response format'
+    };
+  }
 
+  async getStores(branchId?: string): Promise<ApiResponse<Store[]>> {
+    const params = branchId ? { branch_id: branchId } : {};
+    const response = await this.api.get('/api/getStore', { params });
+    
+    // Handle different response structures
+    if (response.data && typeof response.data === 'object') {
+      if (response.data.success !== undefined) {
+        // Transform the data to match Store interface
+        const transformedData = response.data.data.map((store: any) => ({
+          id: store.store_id.toString(),
+          name: store.store_name,
+          branch_id: store.branch_id.toString(),
+          branch_name: store.branch_name,
+          location: store.location,
+          type: store.store_type,
+          status: (store.is_active ? 'active' : 'inactive') as 'active' | 'inactive',
+          created_at: store.createdAt,
+          updated_at: store.updatedAt,
+        }));
+        return { 
+          success: response.data.success, 
+          data: transformedData, 
+          message: response.data.message || 'Stores loaded successfully' 
+        };
+      } else if (Array.isArray(response.data)) {
+        // Transform the data to match Store interface
+        const transformedData = response.data.map((store: any) => ({
+          id: store.store_id.toString(),
+          name: store.store_name,
+          branch_id: store.branch_id.toString(),
+          branch_name: store.branch_name,
+          location: store.location,
+          type: store.store_type,
+          status: (store.is_active ? 'active' : 'inactive') as 'active' | 'inactive',
+          created_at: store.createdAt,
+          updated_at: store.updatedAt,
+        }));
+        return { success: true, data: transformedData, message: 'Stores loaded successfully' };
+      } else if (response.data.data && Array.isArray(response.data.data)) {
+        // Transform the data to match Store interface
+        const transformedData = response.data.data.map((store: any) => ({
+          id: store.store_id.toString(),
+          name: store.store_name,
+          branch_id: store.branch_id.toString(),
+          branch_name: store.branch_name,
+          location: store.location,
+          type: store.store_type,
+          status: (store.is_active ? 'active' : 'inactive') as 'active' | 'inactive',
+          created_at: store.createdAt,
+          updated_at: store.updatedAt,
+        }));
+        return { success: true, data: transformedData, message: 'Stores loaded successfully' };
+      }
+    }
+    return { success: false, data: [], message: 'Invalid response format' };
+  }
+
+  async getItems(itemType?: string): Promise<ApiResponse<Item[]>> {
+    const params = itemType ? { item_type: itemType } : {};
+    const response = await this.api.get('/api/getItem', { params });
+    console.log('getItems API response:', response.data);
+    
+    // Handle different response structures
+    if (response.data && typeof response.data === 'object') {
+      if (response.data.success !== undefined) {
+        // Standard ApiResponse format
+        return response.data;
+      } else if (Array.isArray(response.data)) {
+        // Direct array response
+        return {
+          success: true,
+          data: response.data,
+          message: 'Items loaded successfully'
+        };
+      } else if (response.data.data && Array.isArray(response.data.data)) {
+        // Nested data structure
+        return {
+          success: true,
+          data: response.data.data,
+          message: 'Items loaded successfully'
+        };
+      }
+    }
+    
+    // Fallback
+    return {
+      success: false,
+      data: [],
+      message: 'Invalid response format'
+    };
+  }
+
+  async getSuppliers(): Promise<ApiResponse<Supplier[]>> {
+    const response = await this.api.get('/api/getSupplier');
+    console.log('getSuppliers API response:', response.data);
+    
+    // Handle different response structures
+    if (response.data && typeof response.data === 'object') {
+      if (response.data.success !== undefined) {
+        return response.data;
+      } else if (Array.isArray(response.data)) {
+        return {
+          success: true,
+          data: response.data,
+          message: 'Suppliers loaded successfully'
+        };
+      } else if (response.data.data && Array.isArray(response.data.data)) {
+        return {
+          success: true,
+          data: response.data.data,
+          message: 'Suppliers loaded successfully'
+        };
+      }
+    }
+    
+    return {
+      success: false,
+      data: [],
+      message: 'Invalid response format'
+    };
+  }
+
+  async getManufacturers(): Promise<ApiResponse<Manufacturer[]>> {
+    const response = await this.api.get('/api/getManufacturer');
+    return response.data;
+  }
+
+  async getCategories(): Promise<ApiResponse<any[]>> {
+    const response = await this.api.get('/api/getCategory');
+    console.log('getCategories API response:', response.data);
+    
+    // Handle different response structures
+    if (response.data && typeof response.data === 'object') {
+      if (response.data.success !== undefined) {
+        return response.data;
+      } else if (Array.isArray(response.data)) {
+        return {
+          success: true,
+          data: response.data,
+          message: 'Categories loaded successfully'
+        };
+      } else if (response.data.data && Array.isArray(response.data.data)) {
+        return {
+          success: true,
+          data: response.data.data,
+          message: 'Categories loaded successfully'
+        };
+      }
+    }
+    
+    return {
+      success: false,
+      data: [],
+      message: 'Invalid response format'
+    };
+  }
+
+  // Wastage Management APIs
+  async recordStockWastage(wastageData: WastageRecord): Promise<ApiResponse<WastageRecord>> {
+    const response = await this.api.post('/api/stock/wastage/record', wastageData);
+    return response.data;
+  }
+
+  async getWastageReport(filters: FilterOptions): Promise<ApiResponse<WastageRecord[]>> {
+    const response = await this.api.get('/api/stock/wastage/report', { params: filters });
+    return response.data;
+  }
+
+  async getWastageSummary(filters: FilterOptions): Promise<ApiResponse<WastageReport[]>> {
+    const response = await this.api.get('/api/stock/wastage/summary', { params: filters });
+    return response.data;
+  }
+
+  // Reports APIs
   async generateInventoryReport(reportData: ReportRequest): Promise<ApiResponse<any>> {
     const response = await this.api.get('/api/generateInventoryReport', {
       params: reportData

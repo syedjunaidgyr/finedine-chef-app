@@ -129,8 +129,27 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
       if (user && token) {
         const parsedUser = JSON.parse(user);
         
+        // Fetch branch name if not already included in user data
+        let userWithBranchName = parsedUser;
+        if (!parsedUser.branch_name && branchId) {
+          try {
+            const branchesResponse = await apiService.getBranches();
+            if (branchesResponse.success) {
+              const userBranch = branchesResponse.data.find(branch => branch.id === branchId);
+              if (userBranch) {
+                userWithBranchName = { ...parsedUser, branch_name: userBranch.name };
+                // Update stored user data with branch name
+                await AsyncStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(userWithBranchName));
+              }
+            }
+          } catch (branchError) {
+            console.error('Error fetching branch name on init:', branchError);
+            // Continue with existing user data even if branch name fetch fails
+          }
+        }
+        
         // Set user data first
-        dispatch({ type: 'SET_USER', payload: parsedUser });
+        dispatch({ type: 'SET_USER', payload: userWithBranchName });
         dispatch({ type: 'SET_AUTHENTICATED', payload: true });
         
         if (branchId) dispatch({ type: 'SET_BRANCH_ID', payload: branchId });
@@ -170,14 +189,31 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
       if (response.success) {
         const { user, token } = response.data;
         
+        // Fetch branch name if not already included in user data
+        let userWithBranchName = user;
+        if (!user.branch_name) {
+          try {
+            const branchesResponse = await apiService.getBranches();
+            if (branchesResponse.success) {
+              const userBranch = branchesResponse.data.find(branch => branch.id === user.branch_id.toString());
+              if (userBranch) {
+                userWithBranchName = { ...user, branch_name: userBranch.name };
+              }
+            }
+          } catch (branchError) {
+            console.error('Error fetching branch name:', branchError);
+            // Continue with login even if branch name fetch fails
+          }
+        }
+        
         await Promise.all([
-          apiService.setUser(user),
+          apiService.setUser(userWithBranchName),
           apiService.setAuthToken(token),
           AsyncStorage.setItem(STORAGE_KEYS.BRANCH_ID, user.branch_id.toString()),
         ]);
 
         // Set user data first
-        dispatch({ type: 'SET_USER', payload: user });
+        dispatch({ type: 'SET_USER', payload: userWithBranchName });
         dispatch({ type: 'SET_AUTHENTICATED', payload: true });
         dispatch({ type: 'SET_BRANCH_ID', payload: user.branch_id.toString() });
         

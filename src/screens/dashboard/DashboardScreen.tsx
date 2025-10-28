@@ -461,6 +461,18 @@ const DashboardScreen: React.FC = () => {
                   <Text style={styles.profileInfoValue}>{state.user?.id}</Text>
                 </View>
               </View>
+
+              <View style={styles.profileInfoRow}>
+                <View style={styles.profileInfoIcon}>
+                  <FontAwesomeIcon icon="building" size={16} color={COLORS.primary} />
+                </View>
+                <View style={styles.profileInfoContent}>
+                  <Text style={styles.profileInfoLabel}>Branch</Text>
+                  <Text style={styles.profileInfoValue}>
+                    {state.user?.branch_name || 'Loading...'} (ID: {state.user?.branch_id})
+                  </Text>
+                </View>
+              </View>
             </Card>
 
             {/* Role & Permissions */}

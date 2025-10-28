@@ -13,6 +13,7 @@ import {
   PurchaseOrderStackParamList,
   TransferStackParamList,
   ReportStackParamList,
+  MasterDataStackParamList,
 } from '../types';
 
 // Auth Screens
@@ -55,6 +56,9 @@ import InventoryTurnoverScreen from '../screens/reports/InventoryTurnoverScreen'
 // Stock Screens
 import StockListScreen from '../screens/stock/StockListScreen';
 
+// Master Data Screens
+import MasterDataNavigator from '../screens/masterData/MasterDataNavigator';
+
 // Loading Screen
 import LoadingScreen from '../screens/common/LoadingScreen';
 
@@ -64,6 +68,7 @@ const PRStack = createStackNavigator<PurchaseRequestStackParamList>();
 const POStack = createStackNavigator<PurchaseOrderStackParamList>();
 const TransferStack = createStackNavigator<TransferStackParamList>();
 const ReportStack = createStackNavigator<ReportStackParamList>();
+const MasterDataStack = createStackNavigator<MasterDataStackParamList>();
 
 // Purchase Request Stack Navigator
 const PurchaseRequestNavigator = () => (
@@ -267,6 +272,9 @@ const MainTabNavigator = () => {
           case 'Stock':
             iconName = 'warehouse';
             break;
+          case 'MasterData':
+            iconName = 'database';
+            break;
           default:
             iconName = 'question-circle';
         }
@@ -330,6 +338,13 @@ const MainTabNavigator = () => {
         name="Stock"
         component={StockListScreen}
         options={{ title: 'Stock' }}
+      />
+    )}
+    {!isLoading && canView('master_data') && (
+      <MainTab.Screen
+        name="MasterData"
+        component={MasterDataNavigator}
+        options={{ title: 'Master Data' }}
       />
     )}
   </MainTab.Navigator>

@@ -5,6 +5,7 @@ export interface User {
   email: string;
   role_id: number;
   branch_id: number;
+  branch_name?: string;
 }
 
 export interface LoginRequest {
@@ -588,6 +589,7 @@ export type MainTabParamList = {
   Transfers: undefined;
   Reports: undefined;
   Stock: undefined;
+  MasterData: undefined;
 };
 
 export type PurchaseRequestStackParamList = {
@@ -621,6 +623,12 @@ export type ReportStackParamList = {
   GRNTracking: undefined;
   ShelfLifeTracking: undefined;
   InventoryTurnover: undefined;
+};
+
+export type MasterDataStackParamList = {
+  BranchList: undefined;
+  StoreList: undefined;
+  ItemList: undefined;
 };
 
 // Common Types
@@ -663,6 +671,102 @@ export const STORAGE_KEYS = {
   STORE_ID: 'store_id',
   THEME: 'theme',
 } as const;
+
+// Master Data Types
+export interface Branch {
+  id: string;
+  name: string;
+  location?: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+  status: 'active' | 'inactive';
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface Store {
+  id: string;
+  name: string;
+  branch_id: string;
+  branch_name?: string;
+  location?: string;
+  type?: string;
+  status: 'active' | 'inactive';
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface Item {
+  id: string;
+  name: string;
+  type: string;
+  category?: string;
+  unit?: string;
+  price?: number;
+  description?: string;
+  preferred_suppliers?: string[];
+  preferred_manufacturer?: string;
+  status: 'active' | 'inactive';
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface Supplier {
+  id: string;
+  name: string;
+  contact_person?: string;
+  phone?: string;
+  email?: string;
+  address?: string;
+  status: 'active' | 'inactive';
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface Manufacturer {
+  id: string;
+  name: string;
+  contact_person?: string;
+  phone?: string;
+  email?: string;
+  address?: string;
+  status: 'active' | 'inactive';
+  created_at?: string;
+  updated_at?: string;
+}
+
+// Wastage Management Types
+export interface WastageRecord {
+  id?: string;
+  item_id: string;
+  item_name?: string;
+  store_id: string;
+  store_name?: string;
+  branch_id?: string;
+  branch_name?: string;
+  quantity_wasted: string;
+  batch: string;
+  wastage_reason: string;
+  wastage_type: 'expiry' | 'damage' | 'spoilage' | 'other';
+  reported_by: string;
+  notes?: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface WastageReport {
+  item_id: string;
+  item_name: string;
+  total_wasted: number;
+  wastage_count: number;
+  wastage_types: {
+    type: string;
+    count: number;
+    quantity: number;
+  }[];
+  last_wastage_date: string;
+}
 
 // Loading States
 export const LOADING_STATES = {

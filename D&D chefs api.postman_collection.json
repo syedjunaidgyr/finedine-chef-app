@@ -1,0 +1,1501 @@
+{
+	"info": {
+		"_postman_id": "7f9f4212-8366-437d-9d3e-e97ff52c4e18",
+		"name": "D&D chefs api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32858042",
+		"_collection_link": "https://api-hms.postman.co/workspace/API-HMS-Workspace~a317611a-37f6-48dd-9ee0-0ab0b04fadc0/collection/32858042-7f9f4212-8366-437d-9d3e-e97ff52c4e18?action=share&source=collection_link&creator=32858042"
+	},
+	"item": [
+		{
+			"name": "Authentication Copy",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"securePassword123\",\n  \"role_id\": 1,\n  \"branch_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"securePassword123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"oldPassword\": \"securePassword123\",\n  \"newPassword\": \"newSecurePassword456\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/change-password",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"change-password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Purchase Requests (PR) Copy",
+			"item": [
+				{
+					"name": "Create Purchase Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"branch_id\": \"1\",\n  \"branch_name\": \"Downtown Branch\",\n  \"store_id\": \"1\",\n  \"store_name\": \"Main Store\",\n  \"employee_id\": \"EMP123\",\n  \"requestor\": \"John Doe\",\n  \"pr_approval_status\": \"Draft\",\n  \"is_ai_generated\": false,\n  \"items\": [\n    {\n      \"item_id\": \"3\",\n      \"item_name\": \"Atlantic Salmon Fillet\",\n      \"item_type\": \"Ingredient\",\n      \"item_price\": \"300\",\n      \"quantity\": \"10\",\n      \"qty_units\": \"gms\",\n      \"preferred_supplier\": \"Ocean Catch UK\",\n      \"preferred_supplier_id\": \"3\",\n      \"preferred_manufacturer\": \"OceanFresh Seafood Inc.\",\n      \"status\": \"Draft\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/createPurchaseRequest",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"createPurchaseRequest"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Purchase Requests",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/getPurchaseRequests?branch_id=1&role=admin&is_ai_generated=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"getPurchaseRequests"
+							],
+							"query": [
+								{
+									"key": "branch_id",
+									"value": "1",
+									"description": "Filter by branch ID"
+								},
+								{
+									"key": "role",
+									"value": "admin",
+									"description": "Role for access control (admin sees all branches)"
+								},
+								{
+									"key": "is_ai_generated",
+									"value": "false",
+									"description": "Filter AI vs Manual PRs (true/false)"
+								},
+								{
+									"key": "pr_id",
+									"value": "PR101",
+									"description": "Filter by specific PR ID",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Purchase Request",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pr_id\": \"PR101\",\n  \"pr_approval_status\": \"Approved\",\n  \"employee_id\": \"EMP123\",\n  \"requestor\": \"John Doe\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/updatePurchaseRequest",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"updatePurchaseRequest"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Items to PR",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pr_id\": \"PR101\",\n  \"items\": [\n    {\n      \"item_id\": \"5\",\n      \"item_name\": \"Tomatoes\",\n      \"quantity\": \"50\",\n      \"qty_units\": \"kg\",\n      \"item_price\": \"5\"\n    }\n  ],\n  \"finalize\": true,\n  \"pr_approval_status\": \"Requested\",\n  \"requestor\": \"John Doe\",\n  \"employee_id\": \"EMP123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/addItemsToPR",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"addItemsToPR"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update PR Item",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"item_id\": \"3\",\n    \"record_id\": 530,\n    \"pr_id\": \"PR101\",\n    \"quantity\": \"15\",\n    \"item_price\": \"350\"\n  }\n]"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/updatePRItem",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"updatePRItem"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete PR Item",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"item_id\": 530,\n  \"pr_id\": \"PR101\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/deletePRItem",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"deletePRItem"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Purchase Orders (PO) Copy",
+			"item": [
+				{
+					"name": "Create Purchase Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pr_id\": \"PR101\",\n  \"branch_id\": \"1\",\n  \"branch_name\": \"Downtown Branch\",\n  \"store_id\": \"1\",\n  \"store_name\": \"Main Store\",\n  \"employee_id\": \"EMP123\",\n  \"employee_name\": \"John Doe\",\n  \"items\": [\n    {\n      \"item_id\": 530,\n      \"qty_approved\": \"10\",\n      \"preferred_supplier\": \"Ocean Catch UK\",\n      \"preferred_supplier_id\": \"3\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/createPurchaseOrder",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"createPurchaseOrder"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Purchase Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/getPurchaseOrder?branch_id=1&role=admin",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"getPurchaseOrder"
+							],
+							"query": [
+								{
+									"key": "branch_id",
+									"value": "1"
+								},
+								{
+									"key": "role",
+									"value": "admin"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Purchase Order List",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/getPurchaseOrderList?branch_id=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"getPurchaseOrderList"
+							],
+							"query": [
+								{
+									"key": "branch_id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get GRN (Sent to Supplier)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/getGRN?branch_id=1&role=admin",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"getGRN"
+							],
+							"query": [
+								{
+									"key": "branch_id",
+									"value": "1"
+								},
+								{
+									"key": "role",
+									"value": "admin"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Purchase Order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"po_id\": \"PO188\",\n  \"po_status\": \"Received\",\n  \"goods_received_by\": \"John Doe\",\n  \"received_date\": \"2025-10-16\",\n  \"items\": [\n    {\n      \"item_id\": \"530\",\n      \"qty_unit_cost\": \"10.00\",\n      \"grn\": \"GRN-1760635477597-418\",\n      \"qty_received\": 11,\n      \"qty_rejected\": 0,\n      \"delivery_date\": \"2025-10-16\",\n      \"batch\": \"FISH01\",\n      \"item_status\": \"Received\",\n      \"expiry_date\": \"2025-10-18\",\n      \"total_cost\": \"110.00\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/updatePurchaseOrder",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"updatePurchaseOrder"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update PO Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"po_id\": \"PO188\",\n  \"po_status\": \"Sent To Supplier\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/updatePOStatus",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"updatePOStatus"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update PO Item",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"item_id\": 530,\n  \"po_id\": \"PO188\",\n  \"pr_id\": \"PR101\",\n  \"qty_approved\": \"15\",\n  \"branch_id\": \"1\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/updatePurchaseOrderItem",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"updatePurchaseOrderItem"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update PO Invoice Details",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"po_id\": \"PO188\",\n  \"payment_mode\": \"Credit Card\",\n  \"amount_against_bill\": \"110.00\",\n  \"po_status\": \"Received\",\n  \"invoice\": \"INV-12345\",\n  \"invoice_amount\": \"110.00\",\n  \"bill\": \"BILL-12345\",\n  \"bill_amount\": \"110.00\",\n  \"po_items\": [\n    {\n      \"item_id\": 530,\n      \"invoice\": \"INV-12345\",\n      \"invoice_amount\": \"110.00\",\n      \"bill\": \"BILL-12345\",\n      \"bill_amount\": \"110.00\",\n      \"other_expense\": \"5.00\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/updatePOInvoiceDetails",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"updatePOInvoiceDetails"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Stock Management Copy",
+			"item": [
+				{
+					"name": "Get Stock",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/stock/getStock?branch_id=1&role=admin&item_type=Ingredient",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"stock",
+								"getStock"
+							],
+							"query": [
+								{
+									"key": "branch_id",
+									"value": "1"
+								},
+								{
+									"key": "role",
+									"value": "admin"
+								},
+								{
+									"key": "store_id",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "item_id",
+									"value": "3",
+									"disabled": true
+								},
+								{
+									"key": "item_type",
+									"value": "Ingredient"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Stock by Item and Store",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/stock/getStockByItemAndStore?item_id=3&store_id=1&batch=FISH01",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"stock",
+								"getStockByItemAndStore"
+							],
+							"query": [
+								{
+									"key": "item_id",
+									"value": "3"
+								},
+								{
+									"key": "store_id",
+									"value": "1"
+								},
+								{
+									"key": "batch",
+									"value": "FISH01"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Stock",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"branch_id\": \"1\",\n  \"branch_name\": \"Downtown Branch\",\n  \"store_id\": \"1\",\n  \"store_name\": \"Main Store\",\n  \"item_id\": \"3\",\n  \"item_name\": \"Atlantic Salmon Fillet\",\n  \"item_type\": \"Ingredient\",\n  \"batch\": \"FISH02\",\n  \"quantity\": \"50\",\n  \"qty_units\": \"kg\",\n  \"preferred_suppliers\": \"Ocean Catch UK\",\n  \"preferred_manufacturer\": \"OceanFresh Seafood Inc.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/stock/createStock",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"stock",
+								"createStock"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Manual Stock Update",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"item_id\": \"3\",\n  \"store_id\": \"1\",\n  \"new_quantity\": \"45\",\n  \"batch\": \"FISH01\",\n  \"update_reason\": \"Manual count correction\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/stock/manual/update",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"stock",
+								"manual",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Manual Stock Adjustment",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"item_id\": \"3\",\n  \"store_id\": \"1\",\n  \"quantity_adjustment\": \"-5\",\n  \"batch\": \"FISH01\",\n  \"adjustment_reason\": \"Damaged goods removed\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/stock/manual/adjust",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"stock",
+								"manual",
+								"adjust"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Batch",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"item_id\": \"3\",\n  \"item_name\": \"Atlantic Salmon Fillet\",\n  \"item_type\": \"Ingredient\",\n  \"store_id\": \"1\",\n  \"store_name\": \"Main Store\",\n  \"branch_id\": \"1\",\n  \"branch_name\": \"Downtown Branch\",\n  \"batch\": \"FISH03\",\n  \"quantity\": \"100\",\n  \"qty_units\": \"kg\",\n  \"preferred_manufacturer\": \"OceanFresh Seafood Inc.\",\n  \"preferred_suppliers\": \"Ocean Catch UK\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/stock/manual/createBatch",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"stock",
+								"manual",
+								"createBatch"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Batches for Item",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/stock/manual/batches?item_id=3&store_id=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"stock",
+								"manual",
+								"batches"
+							],
+							"query": [
+								{
+									"key": "item_id",
+									"value": "3"
+								},
+								{
+									"key": "store_id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Latest Batch",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/stock/manual/latestBatch?item_id=3&store_id=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"stock",
+								"manual",
+								"latestBatch"
+							],
+							"query": [
+								{
+									"key": "item_id",
+									"value": "3"
+								},
+								{
+									"key": "store_id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Stocks (Legacy)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/getStocks",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"getStocks"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Near Expiry Stocks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/getWastage",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"getWastage"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Inter-Branch Transfers Copy",
+			"item": [
+				{
+					"name": "Initiate Transfer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"source_restaurant_id\": \"1\",\n  \"source_restaurant_name\": \"Downtown Branch\",\n  \"source_store_id\": \"1\",\n  \"source_store_name\": \"Main Store\",\n  \"destination_restaurant_id\": \"2\",\n  \"destination_restaurant_name\": \"14 Hills\",\n  \"destination_store_id\": \"2\",\n  \"destination_store_name\": \"14 Hills Store\",\n  \"initiated_by\": \"John Doe\",\n  \"notes\": \"Emergency transfer for event\",\n  \"items\": [\n    {\n      \"item_id\": \"3\",\n      \"item_name\": \"Atlantic Salmon Fillet\",\n      \"item_type\": \"Ingredient\",\n      \"quantity\": \"20\",\n      \"qty_units\": \"kg\",\n      \"batch\": \"FISH01\",\n      \"item_price\": \"25.00\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers/initiate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"transfers",
+								"initiate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Transfers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers?branch_id=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"transfers"
+							],
+							"query": [
+								{
+									"key": "branch_id",
+									"value": "1",
+									"description": "Filter by source or destination branch"
+								},
+								{
+									"key": "status",
+									"value": "Completed",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Transfer by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers/TRF-12345",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"transfers",
+								"TRF-12345"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Execute Transfer",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"approved_by\": \"Manager Name\",\n  \"notes\": \"Transfer approved and executed\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/transfers/execute/TRF-12345",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"transfers",
+								"execute",
+								"TRF-12345"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "AI & Predictions Copy",
+			"item": [
+				{
+					"name": "Generate PRs (AI)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/pr/generate-prs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"pr",
+								"generate-prs"
+							]
+						},
+						"description": "Triggers AI to generate Purchase Requests based on demand forecasting"
+					},
+					"response": []
+				},
+				{
+					"name": "Predict Demand",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"item_id\": 3,\n  \"branch_id\": 1,\n  \"start_date\": \"2025-10-17\",\n  \"days\": 7\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/pr/predict-demand",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"pr",
+								"predict-demand"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Stock Transfers (AI)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/pr/generate-stock-transfers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"pr",
+								"generate-stock-transfers"
+							]
+						},
+						"description": "AI generates inter-branch transfer suggestions"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Prediction Accuracy",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/pr/prediction-accuracy?item_id=3&branch_id=1&days=30",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"pr",
+								"prediction-accuracy"
+							],
+							"query": [
+								{
+									"key": "item_id",
+									"value": "3"
+								},
+								{
+									"key": "branch_id",
+									"value": "1"
+								},
+								{
+									"key": "days",
+									"value": "30"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Prediction Performance by Item",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/pr/prediction-performance-by-item?days=30",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"pr",
+								"prediction-performance-by-item"
+							],
+							"query": [
+								{
+									"key": "days",
+									"value": "30"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Prediction Performance by Branch",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/pr/prediction-performance-by-branch?days=30",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"pr",
+								"prediction-performance-by-branch"
+							],
+							"query": [
+								{
+									"key": "days",
+									"value": "30"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Retrain AI Model",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/pr/retrain-model",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"pr",
+								"retrain-model"
+							]
+						},
+						"description": "Triggers model retraining with latest data"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Actual Quantity",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"item_id\": 3,\n  \"branch_id\": 1,\n  \"consumption_date\": \"2025-10-16\",\n  \"actual_quantity\": 12.5,\n  \"notes\": \"Actual consumption recorded\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/pr/update-actual-quantity",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"pr",
+								"update-actual-quantity"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Dashboard & Reports Copy",
+			"item": [
+				{
+					"name": "Fine Dining Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/generateInventoryDashboard?timePeriod=monthly&branch=all&role=admin",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"generateInventoryDashboard"
+							],
+							"query": [
+								{
+									"key": "timePeriod",
+									"value": "monthly",
+									"description": "daily, weekly, monthly, quarterly, yearly"
+								},
+								{
+									"key": "branch",
+									"value": "all",
+									"description": "all or specific branch_id"
+								},
+								{
+									"key": "role",
+									"value": "admin",
+									"description": "admin to see all branches"
+								}
+							]
+						},
+						"description": "Complete dashboard with AI vs Manual PR insights, trends, and analytics"
+					},
+					"response": []
+				},
+				{
+					"name": "Inventory Valuation Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/generateInventoryReport?department=inventory_valuation_report&branch=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"generateInventoryReport"
+							],
+							"query": [
+								{
+									"key": "department",
+									"value": "inventory_valuation_report"
+								},
+								{
+									"key": "branch",
+									"value": "1"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-10-01",
+									"disabled": true
+								},
+								{
+									"key": "endDate",
+									"value": "2025-10-31",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cost Analysis Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/generateInventoryReport?department=cost_analysis_report&branch=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"generateInventoryReport"
+							],
+							"query": [
+								{
+									"key": "department",
+									"value": "cost_analysis_report"
+								},
+								{
+									"key": "branch",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Supplier Performance Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/generateInventoryReport?department=supplier_performance_report&branch=all",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"generateInventoryReport"
+							],
+							"query": [
+								{
+									"key": "department",
+									"value": "supplier_performance_report"
+								},
+								{
+									"key": "branch",
+									"value": "all"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Waste Analysis Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/generateInventoryReport?department=waste_analysis_report&branch=1&startDate=2025-10-01&endDate=2025-10-31",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"generateInventoryReport"
+							],
+							"query": [
+								{
+									"key": "department",
+									"value": "waste_analysis_report"
+								},
+								{
+									"key": "branch",
+									"value": "1"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-10-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-10-31"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Inter-Branch Transfer Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/generateInventoryReport?department=inter_branch_transfer_report&branch=all",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"generateInventoryReport"
+							],
+							"query": [
+								{
+									"key": "department",
+									"value": "inter_branch_transfer_report"
+								},
+								{
+									"key": "branch",
+									"value": "all"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GRN Tracking Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/generateInventoryReport?department=grn_tracking_report&branch=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"generateInventoryReport"
+							],
+							"query": [
+								{
+									"key": "department",
+									"value": "grn_tracking_report"
+								},
+								{
+									"key": "branch",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Shelf Life Tracking Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/generateInventoryReport?department=shelf_life_tracking_report&branch=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"generateInventoryReport"
+							],
+							"query": [
+								{
+									"key": "department",
+									"value": "shelf_life_tracking_report"
+								},
+								{
+									"key": "branch",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Inventory Turnover Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/generateInventoryReport?department=inventory_turnover_report&branch=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"generateInventoryReport"
+							],
+							"query": [
+								{
+									"key": "department",
+									"value": "inventory_turnover_report"
+								},
+								{
+									"key": "branch",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Wastage Management Copy",
+			"item": [
+				{
+					"name": "Record Stock Wastage",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"item_id\": \"3\",\n  \"store_id\": \"1\",\n  \"quantity_wasted\": \"2\",\n  \"batch\": \"FISH01\",\n  \"wastage_reason\": \"Expired\",\n  \"wastage_type\": \"expiry\",\n  \"reported_by\": \"John Doe\",\n  \"notes\": \"Found expired during routine check\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/stock/wastage/record",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"stock",
+								"wastage",
+								"record"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Wastage Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/stock/wastage/report?branch_id=1&start_date=2025-10-01&end_date=2025-10-31",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"stock",
+								"wastage",
+								"report"
+							],
+							"query": [
+								{
+									"key": "branch_id",
+									"value": "1"
+								},
+								{
+									"key": "start_date",
+									"value": "2025-10-01"
+								},
+								{
+									"key": "end_date",
+									"value": "2025-10-31"
+								},
+								{
+									"key": "store_id",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "wastage_type",
+									"value": "expiry",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Wastage Summary by Item",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/stock/wastage/summary?start_date=2025-10-01&end_date=2025-10-31&branch_id=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"stock",
+								"wastage",
+								"summary"
+							],
+							"query": [
+								{
+									"key": "start_date",
+									"value": "2025-10-01"
+								},
+								{
+									"key": "end_date",
+									"value": "2025-10-31"
+								},
+								{
+									"key": "branch_id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Master Data Copy",
+			"item": []
+		}
+	]
+}
